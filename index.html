@@ -84,7 +84,10 @@
 									<i class="project-tag" v-for="tag in project.tags">{{tag}}</i>
 								</div>
 								<p class="card-text">{{project.description}}</p>
-								<div><a v-bind:href="project.codeLink" target="_blank">[show code]</a></div>
+								<div class="project-actions">
+									<a v-bind:href="project.codeLink" target="_blank">[show code]</a>
+									<a v-if="project.link !== project.codeLink" v-bind:href="project.link" target="_blank" style="margin-left: 16px;">[show project]</a>
+								</div>
 							</div>
 						</div>
 					</div>
