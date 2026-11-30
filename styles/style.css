@@ -52,6 +52,28 @@ body {
 }
 
 .nav-brand:hover,
+.language-selector {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #668078;
+}
+
+.language-selector button {
+    padding: 4px 2px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.language-selector button.active {
+    color: var(--accent);
+    box-shadow: inset 0 -1px 0 var(--accent);
+}
+
 .nav-links a:hover {
     color: var(--accent);
     text-decoration: none;
@@ -60,6 +82,8 @@ body {
 .nav-links {
     display: flex;
     gap: 28px;
+    margin-left: auto;
+    margin-right: 28px;
 }
 
 .nav-links a {
@@ -337,6 +361,11 @@ h2 {
 
     .nav-links {
         gap: 14px;
+        margin-right: 14px;
+    }
+
+    .language-selector {
+        margin-left: auto;
     }
 
     .nav-links a {

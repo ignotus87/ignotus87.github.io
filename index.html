@@ -38,9 +38,14 @@
 		<nav class="top-nav" aria-label="Primary navigation">
 			<a class="nav-brand" href="#home">ZT</a>
 			<div class="nav-links">
-				<a href="#about">About</a>
-				<a href="#projects">Projects</a>
-				<a href="#contact">Contact</a>
+				<a href="#about">{{ copy.navAbout }}</a>
+				<a href="#projects">{{ copy.navProjects }}</a>
+				<a href="#contact">{{ copy.navContact }}</a>
+			</div>
+			<div class="language-selector" aria-label="Language selector">
+				<button type="button" :class="{ active: language === 'en' }" @click="setLanguage('en')">EN</button>
+				<span aria-hidden="true">/</span>
+				<button type="button" :class="{ active: language === 'hu' }" @click="setLanguage('hu')">HU</button>
 			</div>
 		</nav>
 
@@ -63,30 +68,28 @@
 		</section>
 		
 		<section class="container about" id="about">
-			<h2>About Me</h2>
+			<h2>{{ copy.aboutTitle }}</h2>
 			<div id="small_bio">
-				<p>A full-stack developer who loves being one of the makers of today's tech-driven world.</p>
-				<p>I like providing solutions to everyday problems, make others' work easier. Interested in exploring the potential in big data and connected things.</p>
-				<p>I love nature, particularly hiking, foraging and eating mushrooms and herbs, canning, cooking, learning languages for fun.</p>
+				<p v-for="paragraph in copy.bio" :key="paragraph">{{ paragraph }}</p>
 			</div>
         </section>
 			
 		<section class="container projects" id="projects">
-			<h2>Projects</h2>
+			<h2>{{ copy.projectsTitle }}</h2>
 			<div class="container">
 				<div class="row">
 					<div class="col-md-4" v-for="project in projects">
 						<div class="card mb-4 box-shadow">
 							<img class="card-img-top" alt="Thumbnail [100x225]" style="width: 100%; display: block;" v-bind:src="project.thumbnail" >
 							<div class="card-body">
-								<h3 class="article-header"><a v-bind:href="project.link" target="_blank">{{project.title}}</a></h3>
+								<h3 class="article-header"><a v-bind:href="project.link" target="_blank">{{ projectTitle(project) }}</a></h3>
 								<div class="project-tags">
 									<i class="project-tag" v-for="tag in project.tags">{{tag}}</i>
 								</div>
-								<p class="card-text">{{project.description}}</p>
+								<p class="card-text">{{ projectDescription(project) }}</p>
 								<div class="project-actions">
-									<a v-bind:href="project.codeLink" target="_blank">[show code]</a>
-									<a v-if="project.link !== project.codeLink" v-bind:href="project.link" target="_blank" style="margin-left: 16px;">[show project]</a>
+									<a v-bind:href="project.codeLink" target="_blank">{{ copy.showCode }}</a>
+									<a v-if="project.link !== project.codeLink" v-bind:href="project.link" target="_blank" style="margin-left: 16px;">{{ copy.showProject }}</a>
 								</div>
 							</div>
 						</div>
@@ -96,7 +99,7 @@
 		</section>
 	
         <section class="container contact" id="contact">
-            <h2>Contact me</h2>
+            <h2>{{ copy.contactTitle }}</h2>
             <div class="contact-details">
                 <span class="fas fa-envelope"></span><a class="contact-data contact-mail" href="mailto:ignotus87.github.io@zsolttakacs.hu">ignotus87.github.io@zsolttakacs.hu</a>
             </div>
@@ -111,7 +114,7 @@
 
 	</div>
 
-	<script src="scripts/script.js" type="module"></script>
+	<script src="scripts/script.js?v=2" type="module"></script>
 
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.2.30/vue.global.min.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.0/umd/popper.min.js" integrity="sha384-cs/chFZiN24E4KMATLdqdvsezGxaGsi4hLGOzlXwp5UZB1LY//20VyM2taTB4QvJ" crossorigin="anonymous"></script>
