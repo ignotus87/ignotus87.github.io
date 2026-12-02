@@ -195,13 +195,18 @@ body {
     background: var(--white);
 }
 
-.nature-project {
-    max-width: 360px;
+.nature-projects {
+    max-width: none;
+    padding: 0;
     margin-top: 32px;
 }
 
-.nature-project .project-actions {
-    gap: 16px;
+.nature-projects .row {
+    margin: -12px;
+}
+
+.nature-projects .col-md-4 {
+    padding: 12px;
 }
 
 .section-intro {
@@ -310,6 +315,7 @@ h2 {
 .project-actions {
     display: flex;
     flex-wrap: wrap;
+    gap: 16px;
 }
 
 .card-body > div:last-child a {
@@ -447,6 +453,11 @@ h2 {
     }
 
     .projects .col-md-4 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .nature-projects .col-md-4 {
         flex: 0 0 100%;
         max-width: 100%;
     }

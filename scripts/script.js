@@ -18,7 +18,6 @@ const app = createApp({
                 introText: 'I am Zsolt Takacs. I enjoy learning new things and working on ideas that are useful beyond the digital world.',
                 professionalText: 'As a full-stack developer, I enjoy creating technology-driven solutions to everyday problems and making other people’s work easier. I am interested in big data and connected devices.',
                 natureText: 'Nature conservation, gardens and local values matter to me. In my free time, I enjoy hiking, learning about mushrooms and herbs, cooking and preserving food. The local values of Albertirsa are another source of inspiration.',
-                albertirsaDescription: 'A project sharing local information and values in Albertirsa.',
                 projectsIntro: 'A selection of my software projects and other technical and creative work.',
                 contactIntro: 'Get in touch for professional collaboration or community connections.',
                 showCode: '[show code]', showProject: '[show project]',
@@ -35,31 +34,23 @@ const app = createApp({
                 introText: 'Takács Zsolt vagyok. Szeretek új dolgokat tanulni, és olyan ötleteken dolgozni, amelyek a digitális világon túl is hasznosak.',
                 professionalText: 'Full-stack fejlesztőként örömmel készítek technológiai megoldásokat a mindennapi problémákra, és igyekszem megkönnyíteni mások munkáját. Érdekel a big data és az összekapcsolt eszközök világa.',
                 natureText: 'Fontos számomra a természetvédelem, a kert és a helyi értékek. Szabadidőmben szívesen túrázom, ismerkedem a gombákkal és gyógynövényekkel, főzök és tartósítok. Albertirsa helyi értékei is inspirálnak.',
-                albertirsaDescription: 'Albertirsa helyi információit és értékeit bemutató projekt.',
                 projectsIntro: 'Válogatás saját szoftveres projektjeimből, műszaki és egyéb alkotásaimból.',
                 contactIntro: 'Keress szakmai együttműködés vagy közösségi kapcsolódás kapcsán.',
                 showCode: '[forráskód]', showProject: '[projekt]',
             }
         };
         const copy = computed(() => translations[language.value]);
-        const albertirsaProject = {
-            title: 'albertirsa.info',
-            link: 'https://ignotus87.github.io/albertirsa/',
-            codeLink: 'https://github.com/ignotus87/albertirsa',
-            thumbnail: 'images/albertirsa.png'
-        };
-
-        const setLanguage = (nextLanguage) => {
-            language.value = nextLanguage;
-            localStorage.setItem('portfolio-language', nextLanguage);
-        };
-
-        watch(language, (nextLanguage) => {
-            document.documentElement.lang = nextLanguage;
-        }, { immediate: true });
-        const nickname = 'ignotus87';
-        const mainTags = ['.net', 'wpf', 'full-stack', 'sql-server', 'php', 'javascript', 'etc.'];
-        const projects = ref([
+        const natureProjects = ref([
+            {
+                title: 'albertirsa.info',
+                titleHu: 'albertirsa.info',
+                link: 'https://ignotus87.github.io/albertirsa/',
+                codeLink: 'https://github.com/ignotus87/albertirsa',
+                tags: ['js', 'html'],
+                description: 'A project sharing local information and values in Albertirsa.',
+                descriptionHu: 'Albertirsa helyi információit és értékeit bemutató projekt.',
+                thumbnail: 'images/albertirsa.png'
+            },
             {
                 title: 'Mushroom quiz',
                 titleHu: 'Gombakvíz',
@@ -119,7 +110,20 @@ const app = createApp({
                 description: 'learning material for the Hungarian fisher certificate',
                 descriptionHu: 'Tananyag a magyarországi horgászvizsgához',
                 thumbnail: 'images/fish.jpg'
-            },
+            }
+        ]);
+
+        const setLanguage = (nextLanguage) => {
+            language.value = nextLanguage;
+            localStorage.setItem('portfolio-language', nextLanguage);
+        };
+
+        watch(language, (nextLanguage) => {
+            document.documentElement.lang = nextLanguage;
+        }, { immediate: true });
+        const nickname = 'ignotus87';
+        const mainTags = ['.net', 'wpf', 'full-stack', 'sql-server', 'php', 'javascript', 'etc.'];
+        const projects = ref([
             {
                 title: 'barcode generator in wpf',
                 titleHu: 'Vonalkódgenerátor WPF-ben',
@@ -177,7 +181,7 @@ const app = createApp({
 
         return {
             projects,
-            albertirsaProject,
+            natureProjects,
             fullName,
             nickname,
             mainTags,

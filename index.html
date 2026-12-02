@@ -82,17 +82,26 @@
 		<section class="container about nature" id="nature">
 			<h2>{{ copy.natureTitle }}</h2>
 			<p class="section-intro">{{ copy.natureText }}</p>
-			<article class="nature-project card">
-				<img class="card-img-top" :src="albertirsaProject.thumbnail" :alt="copy.albertirsaDescription">
-				<div class="card-body">
-					<h3 class="article-header"><a :href="albertirsaProject.link" target="_blank" rel="noopener noreferrer">{{ albertirsaProject.title }}</a></h3>
-					<p class="card-text">{{ copy.albertirsaDescription }}</p>
-					<div class="project-actions">
-						<a :href="albertirsaProject.codeLink" target="_blank" rel="noopener noreferrer">{{ copy.showCode }}</a>
-						<a :href="albertirsaProject.link" target="_blank" rel="noopener noreferrer">{{ copy.showProject }}</a>
+			<div class="container nature-projects">
+				<div class="row">
+					<div class="col-md-4" v-for="project in natureProjects" :key="project.title">
+						<div class="card mb-4 box-shadow">
+							<img class="card-img-top" :alt="projectTitle(project)" :src="project.thumbnail">
+							<div class="card-body">
+								<h3 class="article-header"><a :href="project.link" target="_blank" rel="noopener noreferrer">{{ projectTitle(project) }}</a></h3>
+								<div class="project-tags">
+									<i class="project-tag" v-for="tag in project.tags" :key="tag">{{ tag }}</i>
+								</div>
+								<p class="card-text">{{ projectDescription(project) }}</p>
+								<div class="project-actions">
+									<a :href="project.codeLink" target="_blank" rel="noopener noreferrer">{{ copy.showCode }}</a>
+									<a v-if="project.link !== project.codeLink" :href="project.link" target="_blank" rel="noopener noreferrer">{{ copy.showProject }}</a>
+								</div>
+							</div>
+						</div>
 					</div>
 				</div>
-			</article>
+			</div>
 		</section>
 			
 		<section class="container projects" id="projects">
@@ -111,7 +120,7 @@
 								<p class="card-text">{{ projectDescription(project) }}</p>
 								<div class="project-actions">
 									<a v-bind:href="project.codeLink" target="_blank">{{ copy.showCode }}</a>
-									<a v-if="project.link !== project.codeLink" v-bind:href="project.link" target="_blank" style="margin-left: 16px;">{{ copy.showProject }}</a>
+									<a v-if="project.link !== project.codeLink" v-bind:href="project.link" target="_blank">{{ copy.showProject }}</a>
 								</div>
 							</div>
 						</div>
