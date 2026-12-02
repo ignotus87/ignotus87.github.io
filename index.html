@@ -35,10 +35,12 @@
 
 <body>
 	<div class="container w-100" id="main-container">
-		<nav class="top-nav" aria-label="Primary navigation">
+		<nav class="top-nav" :aria-label="copy.navLabel">
 			<a class="nav-brand" href="#home">ZT</a>
 			<div class="nav-links">
 				<a href="#about">{{ copy.navAbout }}</a>
+				<a href="#professional">{{ copy.navProfessional }}</a>
+				<a href="#nature">{{ copy.navNature }}</a>
 				<a href="#projects">{{ copy.navProjects }}</a>
 				<a href="#contact">{{ copy.navContact }}</a>
 			</div>
@@ -68,14 +70,34 @@
 		</section>
 		
 		<section class="container about" id="about">
-			<h2>{{ copy.aboutTitle }}</h2>
-			<div id="small_bio">
-				<p v-for="paragraph in copy.bio" :key="paragraph">{{ paragraph }}</p>
-			</div>
-        </section>
+			<h2>{{ copy.introTitle }}</h2>
+			<p class="section-intro">{{ copy.introText }}</p>
+		</section>
+
+		<section class="container about" id="professional">
+			<h2>{{ copy.professionalTitle }}</h2>
+			<p class="section-intro">{{ copy.professionalText }}</p>
+		</section>
+
+		<section class="container about nature" id="nature">
+			<h2>{{ copy.natureTitle }}</h2>
+			<p class="section-intro">{{ copy.natureText }}</p>
+			<article class="nature-project card">
+				<img class="card-img-top" :src="albertirsaProject.thumbnail" :alt="copy.albertirsaDescription">
+				<div class="card-body">
+					<h3 class="article-header"><a :href="albertirsaProject.link" target="_blank" rel="noopener noreferrer">{{ albertirsaProject.title }}</a></h3>
+					<p class="card-text">{{ copy.albertirsaDescription }}</p>
+					<div class="project-actions">
+						<a :href="albertirsaProject.codeLink" target="_blank" rel="noopener noreferrer">{{ copy.showCode }}</a>
+						<a :href="albertirsaProject.link" target="_blank" rel="noopener noreferrer">{{ copy.showProject }}</a>
+					</div>
+				</div>
+			</article>
+		</section>
 			
 		<section class="container projects" id="projects">
 			<h2>{{ copy.projectsTitle }}</h2>
+			<p class="section-intro">{{ copy.projectsIntro }}</p>
 			<div class="container">
 				<div class="row">
 					<div class="col-md-4" v-for="project in projects">
@@ -100,11 +122,9 @@
 	
         <section class="container contact" id="contact">
             <h2>{{ copy.contactTitle }}</h2>
+			<p class="section-intro">{{ copy.contactIntro }}</p>
             <div class="contact-details">
-                <span class="fas fa-envelope"></span><a class="contact-data contact-mail" href="mailto:ignotus87.github.io@zsolttakacs.hu">ignotus87.github.io@zsolttakacs.hu</a>
-            </div>
-            <div class="contact-details">
-                <span class="fas fa-phone"></span><span class="contact-data contact-phone">+36 20 316 0434</span>
+                <span class="fas fa-envelope"></span><a class="contact-data contact-mail" href="mailto:ignotus87.github.io@zsolttakacs.hu">contact-web@zsolttakacs.hu</a>
             </div>
         </section>
 

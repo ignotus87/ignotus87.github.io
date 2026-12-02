@@ -7,27 +7,47 @@ const app = createApp({
         const language = ref(savedLanguage === 'hu' ? 'hu' : 'en');
         const translations = {
             en: {
-                navAbout: 'About', navProjects: 'Projects', navContact: 'Contact',
-                aboutTitle: 'About Me', projectsTitle: 'Projects', contactTitle: 'Contact me',
+                navLabel: 'Main navigation',
+                navAbout: 'Introduction', navProfessional: 'Professional life', navNature: 'Nature',
+                navProjects: 'Projects', navContact: 'Contact',
+                introTitle: 'Introduction',
+                professionalTitle: 'Professional life',
+                natureTitle: 'Nature and environment',
+                projectsTitle: 'Projects',
+                contactTitle: 'Contact',
+                introText: 'I am Zsolt Takacs. I enjoy learning new things and working on ideas that are useful beyond the digital world.',
+                professionalText: 'As a full-stack developer, I enjoy creating technology-driven solutions to everyday problems and making other people’s work easier. I am interested in big data and connected devices.',
+                natureText: 'Nature conservation, gardens and local values matter to me. In my free time, I enjoy hiking, learning about mushrooms and herbs, cooking and preserving food. The local values of Albertirsa are another source of inspiration.',
+                albertirsaDescription: 'A project sharing local information and values in Albertirsa.',
+                projectsIntro: 'A selection of my software projects and other technical and creative work.',
+                contactIntro: 'Get in touch for professional collaboration or community connections.',
                 showCode: '[show code]', showProject: '[show project]',
-                bio: [
-                    "A full-stack developer who loves being one of the makers of today's tech-driven world.",
-                    "I like providing solutions to everyday problems, make others' work easier. Interested in exploring the potential in big data and connected things.",
-                    'I love nature, particularly hiking, foraging and eating mushrooms and herbs, canning, cooking, learning languages for fun.'
-                ]
             },
             hu: {
-                navAbout: 'Rólam', navProjects: 'Projektek', navContact: 'Kapcsolat',
-                aboutTitle: 'Rólam', projectsTitle: 'Projektek', contactTitle: 'Kapcsolat',
+                navLabel: 'Fő navigáció',
+                navAbout: 'Bemutatkozás', navProfessional: 'Szakmai élet', navNature: 'Természet',
+                navProjects: 'Projektek', navContact: 'Kapcsolat',
+                introTitle: 'Bemutatkozás',
+                professionalTitle: 'Szakmai élet',
+                natureTitle: 'Természet és környezet',
+                projectsTitle: 'Projektek',
+                contactTitle: 'Kapcsolat',
+                introText: 'Takács Zsolt vagyok. Szeretek új dolgokat tanulni, és olyan ötleteken dolgozni, amelyek a digitális világon túl is hasznosak.',
+                professionalText: 'Full-stack fejlesztőként örömmel készítek technológiai megoldásokat a mindennapi problémákra, és igyekszem megkönnyíteni mások munkáját. Érdekel a big data és az összekapcsolt eszközök világa.',
+                natureText: 'Fontos számomra a természetvédelem, a kert és a helyi értékek. Szabadidőmben szívesen túrázom, ismerkedem a gombákkal és gyógynövényekkel, főzök és tartósítok. Albertirsa helyi értékei is inspirálnak.',
+                albertirsaDescription: 'Albertirsa helyi információit és értékeit bemutató projekt.',
+                projectsIntro: 'Válogatás saját szoftveres projektjeimből, műszaki és egyéb alkotásaimból.',
+                contactIntro: 'Keress szakmai együttműködés vagy közösségi kapcsolódás kapcsán.',
                 showCode: '[forráskód]', showProject: '[projekt]',
-                bio: [
-                    'Full-stack fejlesztő vagyok, aki örömét leli abban, hogy részt vehet a mai technológiavezérelt világ alakításában.',
-                    'Szeretek a mindennapi problémákra megoldásokat találni, és könnyebbé tenni mások munkáját. Érdekel a big data és az összekapcsolt eszközökben rejlő lehetőségek feltárása.',
-                    'Szeretem a természetet, különösen a túrázást, a gombák és gyógynövények gyűjtését, az ételbefőzést, a főzést és a nyelvek játékos tanulását.'
-                ]
             }
         };
         const copy = computed(() => translations[language.value]);
+        const albertirsaProject = {
+            title: 'albertirsa.info',
+            link: 'https://ignotus87.github.io/albertirsa/',
+            codeLink: 'https://github.com/ignotus87/albertirsa',
+            thumbnail: 'images/albertirsa.png'
+        };
 
         const setLanguage = (nextLanguage) => {
             language.value = nextLanguage;
@@ -89,16 +109,6 @@ const app = createApp({
                 description: 'lookup app for searching in the indexed repository of MIGE - Miskolci Gombász Egyesület',
                 descriptionHu: 'Keresőalkalmazás a Miskolci Gombász Egyesület indexelt adatbázisában',
                 thumbnail: 'images/mige.png'
-            },
-            {
-                title: 'albertirsa.info',
-                titleHu: 'albertirsa.info',
-                link: 'https://ignotus87.github.io/albertirsa/',
-                codeLink: 'https://github.com/ignotus87/albertirsa',
-                tags: ['js', 'html'],
-                description: 'info repo page for the city of Albertirsa',
-                descriptionHu: 'Albertirsa város információs oldala',
-                thumbnail: 'images/albertirsa.png'
             },
             {
                 title: 'hungarian fish quiz',
@@ -167,6 +177,7 @@ const app = createApp({
 
         return {
             projects,
+            albertirsaProject,
             fullName,
             nickname,
             mainTags,
