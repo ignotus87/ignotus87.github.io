@@ -40,6 +40,68 @@ const app = createApp({
             }
         };
         const copy = computed(() => translations[language.value]);
+        const professionalProjects = ref([
+            {
+                title: 'warehouse stock management solution',
+                titleHu: 'Raktárkezelési megoldás',
+                link: '',
+                codeLink: '',
+                tags: ['.net', 'flutter', 'c#'],
+                description: 'a warehouse stock management solution with and android mobile app client',
+                descriptionHu: 'raktárkezelő megoldás androidos klienssel',
+                thumbnail: 'images/barcode.png'
+            },
+             {
+                title: 'barcode generator in wpf',
+                titleHu: 'Vonalkódgenerátor WPF-ben',
+                link: 'https://github.com/ignotus87/barcodegenerator',
+                codeLink: 'https://github.com/ignotus87/barcodegenerator',
+                tags: ['.net', 'wpf', 'c#'],
+                description: 'a barcode generator implemented in wpf, utilizing zxing',
+                descriptionHu: 'WPF-alapú vonalkódgenerátor ZXing könyvtárral',
+                thumbnail: 'images/barcode.png'
+            },
+            {
+                title: 'laugh!',
+                titleHu: 'Nevess!',
+                link: 'https://github.com/ignotus87/laughapp',
+                codeLink: 'https://github.com/ignotus87/laughapp',
+                tags: ['xamarin forms', 'xamarin android'],
+                description: 'a sample app showing a random image with playing a random sound, switching to another one when tapped. also includes an ad bar.',
+                descriptionHu: 'Mintaalkalmazás véletlenszerű képpel és hanggal, érintésre vált a következőre. Reklámsávot is tartalmaz.',
+                thumbnail: 'images/laugh-thumbnail.png'
+            },
+            {
+                title: 'rfid reader',
+                titleHu: 'RFID-olvasó',
+                link: 'https://github.com/ignotus87/rfidreader',
+                codeLink: 'https://github.com/ignotus87/rfidreader',
+                tags: ['xamarin android'],
+                description: 'a xamarin app to collect mifare smart card ids or in fact any other rfid.',
+                descriptionHu: 'Xamarin alkalmazás MIFARE és egyéb RFID-kártyák azonosítóinak gyűjtésére',
+                thumbnail: 'images/smartcard.jpg'
+            },
+            {
+                title: 'wpf please wait - example application',
+                titleHu: 'WPF „Please wait” példaprogram',
+                link: 'https://github.com/ignotus87/wpfpleasewaitexample',
+                codeLink: 'https://github.com/ignotus87/wpfpleasewaitexample',
+                tags: ['.net', 'wpf', 'c#'],
+                description: 'a sample app demonstrating the use of the busyindicator of xceed wpf toolkit in an application.',
+                descriptionHu: 'Mintaprogram az Xceed WPF Toolkit BusyIndicator komponensének használatához',
+                thumbnail: 'images/please-wait.jpg'
+            },
+            {
+                title: 'wpf printable user control template demo',
+                titleHu: 'Nyomtatható WPF-felhasználóvezérlő sablon',
+                link: 'https://github.com/ignotus87/wpfprintusercontrol',
+                codeLink: 'https://github.com/ignotus87/wpfprintusercontrol',
+                tags: ['.net', 'wpf', 'c#'],
+                description: 'a sample app showing you how to create a printable, a4-sized template of 2x6 labels containing some pieces of text.',
+                descriptionHu: 'Mintaprogram A4-es, 2×6 címkét tartalmazó nyomtatható WPF-sablon készítéséhez',
+                thumbnail: 'images/printable.jpg'
+            }
+        ]);
         const natureProjects = ref([
             {
                 title: 'albertirsa.info',
@@ -125,54 +187,24 @@ const app = createApp({
         const mainTags = ['.net', 'wpf', 'full-stack', 'sql-server', 'php', 'javascript', 'etc.'];
         const projects = ref([
             {
-                title: 'barcode generator in wpf',
-                titleHu: 'Vonalkódgenerátor WPF-ben',
-                link: 'https://github.com/ignotus87/barcodegenerator',
-                codeLink: 'https://github.com/ignotus87/barcodegenerator',
-                tags: ['.net', 'wpf', 'c#'],
-                description: 'a barcode generator implemented in wpf, utilizing zxing',
-                descriptionHu: 'WPF-alapú vonalkódgenerátor ZXing könyvtárral',
-                thumbnail: 'images/barcode.png'
+                title: 'computer service',
+                titleHu: 'Számítógépek szervizelése',
+                link: '',
+                codeLink: '',
+                tags: [],
+                description: 'Fix, clean, upgrade notebooks and PCs',
+                descriptionHu: 'PC-k és notebookok javítása, tisztítása, bővítése',
+                thumbnail: 'images/repair.png'
             },
             {
-                title: 'laugh!',
-                titleHu: 'Nevess!',
-                link: 'https://github.com/ignotus87/laughapp',
-                codeLink: 'https://github.com/ignotus87/laughapp',
-                tags: ['xamarin forms', 'xamarin android'],
-                description: 'a sample app showing a random image with playing a random sound, switching to another one when tapped. also includes an ad bar.',
-                descriptionHu: 'Mintaalkalmazás véletlenszerű képpel és hanggal, érintésre vált a következőre. Reklámsávot is tartalmaz.',
-                thumbnail: 'images/laugh-thumbnail.png'
-            },
-            {
-                title: 'rfid reader',
-                titleHu: 'RFID-olvasó',
-                link: 'https://github.com/ignotus87/rfidreader',
-                codeLink: 'https://github.com/ignotus87/rfidreader',
-                tags: ['xamarin android'],
-                description: 'a xamarin app to collect mifare smart card ids or in fact any other rfid.',
-                descriptionHu: 'Xamarin alkalmazás MIFARE és egyéb RFID-kártyák azonosítóinak gyűjtésére',
-                thumbnail: 'images/smartcard.jpg'
-            },
-            {
-                title: 'wpf please wait - example application',
-                titleHu: 'WPF „Please wait” példaprogram',
-                link: 'https://github.com/ignotus87/wpfpleasewaitexample',
-                codeLink: 'https://github.com/ignotus87/wpfpleasewaitexample',
-                tags: ['.net', 'wpf', 'c#'],
-                description: 'a sample app demonstrating the use of the busyindicator of xceed wpf toolkit in an application.',
-                descriptionHu: 'Mintaprogram az Xceed WPF Toolkit BusyIndicator komponensének használatához',
-                thumbnail: 'images/please-wait.jpg'
-            },
-            {
-                title: 'wpf printable user control template demo',
-                titleHu: 'Nyomtatható WPF-felhasználóvezérlő sablon',
-                link: 'https://github.com/ignotus87/wpfprintusercontrol',
-                codeLink: 'https://github.com/ignotus87/wpfprintusercontrol',
-                tags: ['.net', 'wpf', 'c#'],
-                description: 'a sample app showing you how to create a printable, a4-sized template of 2x6 labels containing some pieces of text.',
-                descriptionHu: 'Mintaprogram A4-es, 2×6 címkét tartalmazó nyomtatható WPF-sablon készítéséhez',
-                thumbnail: 'images/printable.jpg'
+                title: 'electronic service',
+                titleHu: 'Elektronikai javítások',
+                link: '',
+                codeLink: '',
+                tags: [],
+                description: 'Repair electronics',
+                descriptionHu: 'Elektronikai cikkek javítása',
+                thumbnail: 'images/electronics.png'
             }
         ]);
 
