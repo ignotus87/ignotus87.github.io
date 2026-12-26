@@ -213,6 +213,7 @@ const app = createApp({
 
         return {
             projects,
+            professionalProjects,
             natureProjects,
             fullName,
             nickname,
