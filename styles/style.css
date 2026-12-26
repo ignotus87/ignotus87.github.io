@@ -195,17 +195,17 @@ body {
     background: var(--white);
 }
 
-.nature-projects {
+.nature-projects, .professional-projects {
     max-width: none;
     padding: 0;
     margin-top: 32px;
 }
 
-.nature-projects .row {
+.nature-projects .row, .professional-projects .row {
     margin: -12px;
 }
 
-.nature-projects .col-md-4 {
+.nature-projects .col-md-4, .professional-projects .col-md-4 {
     padding: 12px;
 }
 
